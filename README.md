@@ -3,8 +3,8 @@
 Currículum de Luis Leonel Mejía Romero — desarrollador full stack (Angular, Node.js, SQL Server).
 
 ## Ver
-- Abre `CV-LUIS-ROMERO.html` en el navegador, o
-- Abre `index.html` (misma copia, lista para GitHub Pages).
+- Abre `index.html` en el navegador (GitHub Pages), o
+- Abre `CV-LUIS-ROMERO.html` (misma copia).
 
 ## Publicar con GitHub Pages
 1. Ve a Settings → Pages.
@@ -12,7 +12,11 @@ Currículum de Luis Leonel Mejía Romero — desarrollador full stack (Angular, 
 3. Guarda y abre la URL que te da GitHub.
 
 ## Contenido
-- `CV-LUIS-ROMERO.html` — CV principal
-- `index.html` — copia idéntica para Pages
-- `portada/` — recursos del portafolio
-- `*.pdf`, `*.png` — documentos e imágenes
+- `index.html` / `CV-LUIS-ROMERO.html` — CV principal
+- `portada/` — logos institucionales (UNAH, VRA/DICIHT, UES, CEAT, SGI)
+- `*.pdf` — exportación impresa del currículum
+
+## Actualización 2026
+- Participación CEAT-2026 (Facultad de Ciencias Económicas, Administrativas y Contables)
+- Documentación técnica del SGI y caso de estudio `AGENTS.md`
+- Stack: Linux (Fedora), Docker, Redis; inglés avanzado / técnico

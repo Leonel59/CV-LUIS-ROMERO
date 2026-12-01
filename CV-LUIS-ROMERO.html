@@ -55,6 +55,13 @@
     a { color: var(--pine-deep); text-underline-offset: 3px; }
     a:hover { color: var(--clay); }
     a:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
+    code {
+      font-family: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
+      font-size: 0.92em;
+      background: rgba(27, 23, 20, 0.06);
+      padding: 0.08em 0.35em;
+      border-radius: 4px;
+    }
 
     .sheet {
       width: min(1080px, calc(100% - 8vw));
@@ -230,12 +237,13 @@
     }
     .brand-row img {
       display: block;
-      height: 62px;
+      height: 52px;
       width: auto;
       object-fit: contain;
     }
-    .brand-row .ues { height: 86px; }
-    .brand-row .sgi { height: 58px; }
+    .brand-row .ues { height: 74px; }
+    .brand-row .sgi { height: 50px; }
+    .brand-row .ceat { height: 46px; }
     .brand-meta {
       display: flex;
       justify-content: space-between;
@@ -250,9 +258,10 @@
       .contacts { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 16px; }
       .mast, .profile, section, footer.colophon { padding-left: 20px; padding-right: 20px; }
       .brand-row { flex-wrap: wrap; justify-content: center; }
-      .brand-row img { height: 48px; }
-      .brand-row .ues { height: 68px; }
-      .brand-row .sgi { height: 46px; }
+      .brand-row img { height: 40px; }
+      .brand-row .ues { height: 58px; }
+      .brand-row .sgi { height: 38px; }
+      .brand-row .ceat { height: 36px; }
       h1 { font-size: 40px; }
     }
 
@@ -337,6 +346,9 @@
             <li>Capacité a usuarios del SGI en facultades y campus universitarios: registro, seguimiento de proyectos y uso cotidiano de la plataforma.</li>
             <li>Diseñé anuncios y piezas gráficas para la difusión del sistema, y armé presentaciones del producto para públicos técnicos y académicos.</li>
             <li>Publiqué un portal de divulgación de la investigación UNAH, organizado por temas y Objetivos de Desarrollo Sostenible, para que alguien externo encuentre proyectos e investigadores.</li>
+            <li>Elaboré la documentación técnica completa del SGI: arquitectura, modelos de datos, flujos de módulos en producción, control de versiones y hoja de ruta, en un portal consultable con buscador.</li>
+            <li>Documenté un caso de estudio de ingeniería de contexto y <code>AGENTS.md</code> para orientar agentes de IA sobre un sistema institucional de gran escala.</li>
+            <li>Trabajo en Linux (Fedora) con múltiples contenedores Docker para bases de datos, Redis y servicios auxiliares del entorno de desarrollo y pruebas.</li>
           </ul>
         </div>
       </div>
@@ -388,7 +400,7 @@
       <div class="sec-head">
         <div>
           <p class="idx">04 · Divulgación</p>
-          <h2>Capacitación, diseño y congreso</h2>
+          <h2>Congresos, documentación y difusión</h2>
         </div>
       </div>
       <div class="grid-2">
@@ -397,16 +409,24 @@
           <p>Expositor del SGI-UNAH en el XIX Congreso Iberoamericano de Computación para el Desarrollo, Universidad de El Salvador, San Salvador, 22 al 24 de julio de 2026. La ponencia recorre el problema de gestionar investigación en una macrouniversidad, la arquitectura, la plataforma en producción y el impacto en tiempos de gestión.</p>
         </article>
         <article class="card">
+          <h3>CEAT 2026 · UNAH</h3>
+          <p>Participación en el Congreso Internacional de Economía, Administración y Tecnología (CEAT-2026), Facultad de Ciencias Económicas, Administrativas y Contables. Ponencia: «Sistema de Gestión de la Investigación de la UNAH - Transformación digital con un enfoque de Ciencia Abierta».</p>
+        </article>
+        <article class="card">
+          <h3>Documentación técnica del SGI</h3>
+          <p>Portal de documentación técnica del Sistema de Gestión de la Investigación: arquitectura, modelos de base de datos, flujos de módulos en producción, control de versiones y roadmap, con búsqueda centralizada para el equipo de desarrollo y soporte.</p>
+        </article>
+        <article class="card">
+          <h3>Caso de estudio · AGENTS.md</h3>
+          <p>Caso de estudio público sobre ingeniería de contexto y arquitectura de agentes para un sistema institucional de más de 800.000 líneas: cómo un <code>AGENTS.md</code> da control preciso a la IA en lugar de dejarla adivinar. <a href="https://leonel59.github.io/IA-Agent/">leonel59.github.io/IA-Agent</a></p>
+        </article>
+        <article class="card">
           <h3>Capacitaciones UNAH</h3>
           <p>Sesiones de formación sobre el SGI en distintas facultades y campus: cómo registrar, dar seguimiento y consultar la investigación sin volver a hojas sueltas y correos.</p>
         </article>
         <article class="card">
-          <h3>Diseño y comunicación</h3>
-          <p>Anuncios y piezas gráficas del lanzamiento y la difusión del sistema, más presentaciones para explicar el producto a equipos técnicos, gestores e investigadores.</p>
-        </article>
-        <article class="card">
-          <h3>Portal de investigación</h3>
-          <p>Sitio público para explorar temas, proyectos y aporte a los ODS de la investigación UNAH, como cara abierta del trabajo de la DICIHT y del SGI.</p>
+          <h3>Diseño, portal y comunicación</h3>
+          <p>Anuncios y piezas gráficas del lanzamiento, presentaciones para públicos técnicos y académicos, y un portal público para explorar temas, proyectos y aporte a los ODS de la investigación UNAH.</p>
         </article>
       </div>
     </section>
@@ -434,7 +454,11 @@
         </article>
         <article>
           <h3>Datos</h3>
-          <p>SQL Server, procedimientos almacenados, modelado de procesos institucionales e importación de información.</p>
+          <p>SQL Server, procedimientos almacenados, Redis para caché y sesiones auxiliares, modelado de procesos institucionales e importación de información.</p>
+        </article>
+        <article>
+          <h3>Infraestructura</h3>
+          <p>Linux (Fedora) como entorno principal. Docker con múltiples contenedores para bases de datos, Redis y servicios de apoyo en desarrollo y pruebas.</p>
         </article>
         <article>
           <h3>Nube e identidad</h3>
@@ -449,8 +473,12 @@
           <p>Git, GitHub y GitLab. Ramas de desarrollo, versión de producción y separación entre desarrollo, pruebas y operación.</p>
         </article>
         <article>
+          <h3>Idiomas</h3>
+          <p>Español nativo. Inglés avanzado e inglés técnico para documentación, APIs, lectura de especificaciones y trabajo con herramientas de desarrollo.</p>
+        </article>
+        <article>
           <h3>Comunicación</h3>
-          <p>Presentaciones, piezas gráficas de difusión, manuales de uso y ofimática para informes: Word, Excel y PowerPoint.</p>
+          <p>Presentaciones, piezas gráficas, documentación técnica, manuales de uso y ofimática para informes: Word, Excel y PowerPoint.</p>
         </article>
         <article>
           <h3>Producto</h3>
@@ -489,6 +517,7 @@
         <a href="https://validador.unah.edu.hn/?llavePr=278CCC0C-33B3-40B1-8C6C-E7438351A6E8&amp;llavePu=376F037F-5BE3-4BE5-812B-A84A102D2476">Validador del título<small>Licenciatura en Informática Administrativa · UNAH</small></a>
         <a href="https://sgi.unah.edu.hn">sgi.unah.edu.hn<small>Sistema en producción</small></a>
         <a href="https://leonel59.github.io/presentacion-compdes-2026/">Presentación COMPDES 2026<small>Ponencia del SGI-UNAH en El Salvador</small></a>
+        <a href="https://leonel59.github.io/IA-Agent/">Caso de estudio · AGENTS.md<small>Ingeniería de contexto para el SGI institucional</small></a>
         <a href="https://leonel59.github.io/Presentaci-nPractica-Leonel/">Informe visual de práctica<small>Aporte personal al SGI y al lanzamiento</small></a>
         <a href="https://leonel59.github.io/PortalInvestigaci-nSGI/">Portal de investigación UNAH<small>Temas, proyectos y ODS</small></a>
         <a href="https://leonel59.github.io/Llmejiar-Portafolio/">Portafolio personal<small>Perfil, stack y sistemas</small></a>
@@ -503,6 +532,7 @@
         <img src="portada/unah.png" alt="Universidad Nacional Autónoma de Honduras" />
         <img src="portada/diciht.png" alt="Vicerrectoría Académica y DICIHT" />
         <img src="portada/ues.png" class="ues" alt="Universidad de El Salvador" />
+        <img src="portada/ceat.png" class="ceat" alt="CEAT · Congreso de Economía, Administración y Tecnología" />
         <img src="portada/sgi.webp" class="sgi" alt="Sistema de Gestión de la Investigación" />
       </div>
       <div class="brand-meta">

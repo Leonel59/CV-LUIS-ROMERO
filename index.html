@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light" data-lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -13,18 +13,61 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;1,9..144,520&family=Outfit:wght@340;420;520;640&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --paper: #e8e0d2;
-      --paper-2: #f6f1e7;
-      --ink: #1b1714;
-      --ink-soft: #3d3832;
-      --muted: #6b6258;
-      --line: rgba(27, 23, 20, 0.16);
-      --pine: #1e4f48;
-      --pine-deep: #143832;
-      --clay: #8d3f22;
-      --gold: #a6843d;
-      --shadow: 0 24px 60px rgba(40, 28, 16, 0.08);
+    :root,
+    html[data-theme="light"] {
+      --paper: #e8eef5;
+      --paper-2: #ffffff;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --line: rgba(15, 23, 42, 0.12);
+      --pine: #1d4ed8;
+      --pine-deep: #1e3a8a;
+      --clay: #1d4ed8;
+      --gold: #ca8a04;
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.1);
+      --mast-bg: #0b1f3a;
+      --mast-ink: #f8fafc;
+      --mast-soft: #e2e8f0;
+      --mast-kicker: #93c5fd;
+      --mast-line: rgba(255, 255, 255, 0.25);
+      --chip-bg: #f8fafc;
+      --card-bg: #f8fafc;
+      --code-bg: rgba(15, 23, 42, 0.06);
+      --toolbar-bg: rgba(255, 255, 255, 0.92);
+      --toolbar-border: rgba(15, 23, 42, 0.12);
+      --toolbar-ink: #0f172a;
+      --btn-bg: #0b1f3a;
+      --btn-ink: #f8fafc;
+      --btn-active: #1d4ed8;
+    }
+
+    html[data-theme="dark"] {
+      --paper: #070b10;
+      --paper-2: #111827;
+      --ink: #f8fafc;
+      --ink-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --line: rgba(248, 250, 252, 0.14);
+      --pine: #fbbf24;
+      --pine-deep: #fde68a;
+      --clay: #f59e0b;
+      --gold: #fbbf24;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --mast-bg: #0a0f18;
+      --mast-ink: #f8fafc;
+      --mast-soft: #cbd5e1;
+      --mast-kicker: #fbbf24;
+      --mast-line: rgba(251, 191, 36, 0.35);
+      --chip-bg: #0f172a;
+      --card-bg: #0f172a;
+      --code-bg: rgba(251, 191, 36, 0.12);
+      --toolbar-bg: rgba(17, 24, 39, 0.94);
+      --toolbar-border: rgba(248, 250, 252, 0.14);
+      --toolbar-ink: #f8fafc;
+      --btn-bg: #0a0f18;
+      --btn-ink: #fde68a;
+      --btn-active: #b45309;
     }
 
     * { box-sizing: border-box; }
@@ -36,20 +79,7 @@
       font-weight: 420;
       font-size: 16.5px;
       line-height: 1.55;
-      background:
-        radial-gradient(1200px 500px at 100% -10%, rgba(166, 132, 61, 0.16), transparent 55%),
-        radial-gradient(900px 420px at -10% 20%, rgba(30, 79, 72, 0.12), transparent 50%),
-        var(--paper);
-    }
-
-    body::before {
-      content: "";
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      opacity: 0.35;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
-      mix-blend-mode: multiply;
+      background: var(--paper);
     }
 
     a { color: var(--pine-deep); text-underline-offset: 3px; }
@@ -58,9 +88,50 @@
     code {
       font-family: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
       font-size: 0.92em;
-      background: rgba(27, 23, 20, 0.06);
+      background: var(--code-bg);
       padding: 0.08em 0.35em;
       border-radius: 4px;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--toolbar-bg);
+      border-bottom: 1px solid var(--toolbar-border);
+      backdrop-filter: blur(10px);
+      color: var(--toolbar-ink);
+    }
+    .toolbar-group {
+      display: inline-flex;
+      border: 1px solid var(--toolbar-border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--paper-2);
+    }
+    .toolbar button {
+      appearance: none;
+      border: 0;
+      margin: 0;
+      background: transparent;
+      color: var(--toolbar-ink);
+      font: 640 12px/1 "Outfit", sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+    .toolbar button[aria-pressed="true"] {
+      background: var(--btn-active);
+      color: #fff;
+    }
+    .toolbar button:focus-visible {
+      outline: 2px solid var(--clay);
+      outline-offset: -2px;
     }
 
     .sheet {
@@ -70,6 +141,7 @@
       border: 1px solid var(--line);
       box-shadow: var(--shadow);
       position: relative;
+      overflow: hidden;
     }
 
     .mast {
@@ -77,14 +149,16 @@
       grid-template-columns: 1.4fr 0.8fr;
       gap: 28px;
       padding: 42px 46px 28px;
-      border-bottom: 1px solid var(--line);
+      background: var(--mast-bg);
+      color: var(--mast-ink);
+      border-bottom: 0;
     }
     .kicker {
       margin: 0 0 14px;
       font-size: 12px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--clay);
+      color: var(--mast-kicker);
     }
     h1 {
       margin: 0;
@@ -93,13 +167,14 @@
       font-size: clamp(42px, 6vw, 68px);
       line-height: 0.92;
       letter-spacing: -0.03em;
+      color: var(--mast-ink);
     }
     h1 em { font-style: italic; font-weight: 520; }
     .role {
       margin: 16px 0 0;
       max-width: 36rem;
       font-size: 18px;
-      color: var(--ink-soft);
+      color: var(--mast-soft);
     }
     .contacts {
       display: flex;
@@ -107,10 +182,17 @@
       justify-content: flex-end;
       gap: 6px;
       font-size: 15px;
-      border-left: 1px solid var(--line);
+      border-left: 1px solid var(--mast-line);
       padding-left: 22px;
     }
-    .contacts span { color: var(--muted); display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+    .contacts span {
+      color: var(--mast-kicker);
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .contacts a { color: var(--mast-ink); }
 
     .profile {
       display: grid;
@@ -118,6 +200,7 @@
       gap: 24px;
       padding: 32px 46px;
       border-bottom: 1px solid var(--line);
+      background: var(--paper-2);
     }
     .idx {
       font-size: 12px;
@@ -175,12 +258,12 @@
       padding: 6px 10px;
       border-radius: 999px;
       font-size: 13.5px;
-      background: #fffdf8;
+      background: var(--chip-bg);
     }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .card {
-      background: #fffdf8;
+      background: var(--card-bg);
       border: 1px solid var(--line);
       padding: 16px 16px 14px;
     }
@@ -235,7 +318,7 @@
 
     @media screen and (max-width: 860px) {
       .mast, .profile, .job, .grid-2, .stack, .links { grid-template-columns: 1fr; }
-      .contacts { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 16px; }
+      .contacts { border-left: 0; padding-left: 0; border-top: 1px solid var(--mast-line); padding-top: 16px; }
       .mast, .profile, section, footer.colophon { padding-left: 20px; padding-right: 20px; }
       .brand-row { flex-wrap: wrap; justify-content: center; }
       .brand-row img { height: 40px; }
@@ -243,28 +326,40 @@
       .brand-row .sgi { height: 38px; }
       .brand-row .ceat { height: 36px; }
       h1 { font-size: 40px; }
+      .toolbar { justify-content: center; flex-wrap: wrap; }
     }
 
     @media print {
+      .toolbar { display: none !important; }
       html, body {
-        background: #f6f1e7 !important;
+        background: #ffffff !important;
         margin: 0 !important;
+        color: #0f172a !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      body::before { display: none !important; }
       .sheet {
         width: 100%;
         max-width: none;
         margin: 0;
         box-shadow: none;
         border: 0;
-        background: #f6f1e7;
+        background: #ffffff !important;
+      }
+      .mast {
+        background: #0b1f3a !important;
+        color: #f8fafc !important;
+      }
+      .mast h1, .mast .role, .contacts a { color: #f8fafc !important; }
+      .kicker, .contacts span { color: #93c5fd !important; }
+      .profile, section, .card, .chip {
+        background: #ffffff !important;
+        color: #0f172a !important;
       }
       a { color: inherit; text-decoration: none; }
       section, .card, footer.colophon { break-inside: avoid; }
       .mast { padding-top: 18px; }
-      footer.colophon, .brand-row, .sheet, body {
+      footer.colophon, .brand-row, .sheet, body, .mast {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -273,17 +368,28 @@
   </style>
 </head>
 <body>
+  <div class="toolbar" role="region" aria-label="Controles del currículum" data-i18n-aria="toolbarAria">
+    <div class="toolbar-group" role="group" aria-label="Idioma" data-i18n-aria="langGroupAria">
+      <button type="button" id="btn-es" aria-pressed="true">ES</button>
+      <button type="button" id="btn-en" aria-pressed="false">EN</button>
+    </div>
+    <div class="toolbar-group" role="group" aria-label="Tema" data-i18n-aria="themeGroupAria">
+      <button type="button" id="btn-light" aria-pressed="true" data-i18n="themeLight">Claro</button>
+      <button type="button" id="btn-dark" aria-pressed="false" data-i18n="themeDark">Oscuro</button>
+    </div>
+  </div>
+
   <main class="sheet">
     <header class="mast">
       <div>
-        <p class="kicker">Desarrollador full stack · Honduras</p>
+        <p class="kicker" data-i18n="kicker">Desarrollador full stack · Honduras</p>
         <h1>Luis Leonel <em>Mejía</em> Romero</h1>
-        <p class="role">Construyo sistemas web institucionales de punta a punta: interfaz, API, datos, seguridad y el momento en que el sistema sale a producción y la gente lo usa.</p>
+        <p class="role" data-i18n="role">Construyo sistemas web institucionales de punta a punta: interfaz, API, datos, seguridad y el momento en que el sistema sale a producción y la gente lo usa.</p>
       </div>
       <div class="contacts">
-        <div><span>Teléfono</span><a href="tel:+50496314089">+504 9631-4089</a></div>
-        <div><span>Correo</span><a href="mailto:luisleonel596@gmail.com">luisleonel596@gmail.com</a></div>
-        <div><span>Correo institucional</span><a href="mailto:llmejiar@unah.hn">llmejiar@unah.hn</a></div>
+        <div><span data-i18n="phone">Teléfono</span><a href="tel:+50496314089">+504 9631-4089</a></div>
+        <div><span data-i18n="email">Correo</span><a href="mailto:luisleonel596@gmail.com">luisleonel596@gmail.com</a></div>
+        <div><span data-i18n="emailInst">Correo institucional</span><a href="mailto:llmejiar@unah.hn">llmejiar@unah.hn</a></div>
         <div><span>GitHub</span><a href="https://github.com/Leonel59">github.com/Leonel59</a></div>
         <div><span>GitLab</span><a href="https://gitlab.com/Leonel59">gitlab.com/Leonel59</a></div>
       </div>
@@ -292,78 +398,78 @@
     <div class="profile">
       <div>
         <p class="idx">01</p>
-        <h2>Perfil</h2>
+        <h2 data-i18n="profileTitle">Perfil</h2>
       </div>
-      <p class="lead">Desarrollador full stack con un año de experiencia en la Dirección de Investigación Científica, Humanística y Tecnológica (DICIHT) de la Universidad Nacional Autónoma de Honduras. Fui uno de los tres desarrolladores principales del Sistema de Gestión de la Investigación (SGI): reingeniería de módulos, seguridad, calidad de los flujos, capacitación a usuarios y lanzamiento a producción de <a href="https://sgi.unah.edu.hn">sgi.unah.edu.hn</a>. Trabajo con Angular, TypeScript, Node.js y SQL Server, y cierro el ciclo con presentaciones, piezas gráficas y documentación que otras personas pueden entender.</p>
+      <p class="lead" data-i18n-html="profileLead">Desarrollador full stack con un año de experiencia en la Dirección de Investigación Científica, Humanística y Tecnológica (DICIHT) de la Universidad Nacional Autónoma de Honduras. Fui uno de los tres desarrolladores principales del Sistema de Gestión de la Investigación (SGI): reingeniería de módulos, seguridad, calidad de los flujos, capacitación a usuarios y lanzamiento a producción de <a href="https://sgi.unah.edu.hn">sgi.unah.edu.hn</a>. Trabajo con Angular, TypeScript, Node.js y SQL Server, y cierro el ciclo con presentaciones, piezas gráficas y documentación que otras personas pueden entender.</p>
     </div>
 
     <section>
       <div class="sec-head">
         <div>
-          <p class="idx">02 · Experiencia</p>
+          <p class="idx" data-i18n="expIdx">02 · Experiencia</p>
           <h2>DICIHT, UNAH</h2>
         </div>
-        <p>Noviembre 2025 – actualidad</p>
+        <p data-i18n="expDates">Noviembre 2025 – actualidad</p>
       </div>
       <div class="job">
         <p class="when">
-          <strong>Desarrollador full stack</strong>
-          Dirección de Investigación Científica, Humanística y Tecnológica
-          Universidad Nacional Autónoma de Honduras
+          <strong data-i18n="expRole">Desarrollador full stack</strong>
+          <span data-i18n="expOrg">Dirección de Investigación Científica, Humanística y Tecnológica</span>
+          <span data-i18n="expUni">Universidad Nacional Autónoma de Honduras</span>
         </p>
         <div>
-          <p class="org">Uno de los tres desarrolladores principales del Sistema de Gestión de la Investigación.</p>
+          <p class="org" data-i18n="expOrgLine">Uno de los tres desarrolladores principales del Sistema de Gestión de la Investigación.</p>
           <ul class="clean">
-            <li>Desarrollé frontend y backend del SGI: pantallas en Angular 18, APIs en Node.js y Express, y persistencia en SQL Server con procedimientos almacenados.</li>
-            <li>Reestructuré el módulo de proyectos de investigación: administración, investigadores, validaciones y el recorrido desde la formulación hasta el informe y la constancia.</li>
-            <li>Integré el módulo de becas: solicitudes, documentos, seguimientos y desembolsos, con coherencia entre interfaz y API.</li>
-            <li>Evolucioné el portal público de la investigación: landing, portafolio y consulta abierta de la producción institucional.</li>
-            <li>Participé en el lanzamiento y la estabilización de la versión en producción (línea SGI-V1.0.0), con corrección de incidencias sobre un sistema ya en uso.</li>
-            <li>Reforcé la seguridad de acceso: autenticación con JWT, inicio de sesión institucional con Azure AD, hash de contraseñas, control de sesiones, límite de intentos y validación de archivos.</li>
-            <li>Apliqué cifrado en mensajería interna y cuidé entornos separados de desarrollo, pruebas y producción, con control de versiones en GitLab.</li>
-            <li>Hice control de calidad de flujos críticos: autenticación, sesiones, roles, solicitudes y estados de carga, vacío y error antes de dar un cambio por cerrado.</li>
-            <li>Preparé reportes, constancias en PDF, carga y exportación de Excel, notificaciones por correo y avisos push.</li>
-            <li>Capacité a usuarios del SGI en facultades y campus universitarios: registro, seguimiento de proyectos y uso cotidiano de la plataforma.</li>
-            <li>Diseñé anuncios y piezas gráficas para la difusión del sistema, y armé presentaciones del producto para públicos técnicos y académicos.</li>
-            <li>Publiqué un portal de divulgación de la investigación UNAH, organizado por temas y Objetivos de Desarrollo Sostenible, para que alguien externo encuentre proyectos e investigadores.</li>
-            <li>Elaboré la documentación técnica completa del SGI: arquitectura, modelos de datos, flujos de módulos en producción, control de versiones y hoja de ruta, en un portal consultable con buscador.</li>
-            <li>Documenté un caso de estudio de ingeniería de contexto y <code>AGENTS.md</code> para orientar agentes de IA sobre un sistema institucional de gran escala.</li>
-            <li>Trabajo en Linux (Fedora) con múltiples contenedores Docker para bases de datos, Redis y servicios auxiliares del entorno de desarrollo y pruebas.</li>
+            <li data-i18n="exp1">Desarrollé frontend y backend del SGI: pantallas en Angular 18, APIs en Node.js y Express, y persistencia en SQL Server con procedimientos almacenados.</li>
+            <li data-i18n="exp2">Reestructuré el módulo de proyectos de investigación: administración, investigadores, validaciones y el recorrido desde la formulación hasta el informe y la constancia.</li>
+            <li data-i18n="exp3">Integré el módulo de becas: solicitudes, documentos, seguimientos y desembolsos, con coherencia entre interfaz y API.</li>
+            <li data-i18n="exp4">Evolucioné el portal público de la investigación: landing, portafolio y consulta abierta de la producción institucional.</li>
+            <li data-i18n="exp5">Participé en el lanzamiento y la estabilización de la versión en producción (línea SGI-V1.0.0), con corrección de incidencias sobre un sistema ya en uso.</li>
+            <li data-i18n="exp6">Reforcé la seguridad de acceso: autenticación con JWT, inicio de sesión institucional con Azure AD, hash de contraseñas, control de sesiones, límite de intentos y validación de archivos.</li>
+            <li data-i18n="exp7">Apliqué cifrado en mensajería interna y cuidé entornos separados de desarrollo, pruebas y producción, con control de versiones en GitLab.</li>
+            <li data-i18n="exp8">Hice control de calidad de flujos críticos: autenticación, sesiones, roles, solicitudes y estados de carga, vacío y error antes de dar un cambio por cerrado.</li>
+            <li data-i18n="exp9">Preparé reportes, constancias en PDF, carga y exportación de Excel, notificaciones por correo y avisos push.</li>
+            <li data-i18n="exp10">Capacité a usuarios del SGI en facultades y campus universitarios: registro, seguimiento de proyectos y uso cotidiano de la plataforma.</li>
+            <li data-i18n="exp11">Diseñé anuncios y piezas gráficas para la difusión del sistema, y armé presentaciones del producto para públicos técnicos y académicos.</li>
+            <li data-i18n="exp12">Publiqué un portal de divulgación de la investigación UNAH, organizado por temas y Objetivos de Desarrollo Sostenible, para que alguien externo encuentre proyectos e investigadores.</li>
+            <li data-i18n="exp13">Elaboré la documentación técnica completa del SGI: arquitectura, modelos de datos, flujos de módulos en producción, control de versiones y hoja de ruta, en un portal consultable con buscador.</li>
+            <li data-i18n-html="exp14">Documenté un caso de estudio de ingeniería de contexto y <code>AGENTS.md</code> para orientar agentes de IA sobre un sistema institucional de gran escala.</li>
+            <li data-i18n="exp15">Trabajo en Linux (Fedora) con múltiples contenedores Docker para bases de datos, Redis y servicios auxiliares del entorno de desarrollo y pruebas.</li>
           </ul>
         </div>
       </div>
 
-      <div class="chips" aria-label="Módulos del SGI">
-        <span class="chip">Censo de investigadores</span>
-        <span class="chip">Perfil de autoservicio</span>
-        <span class="chip">Gestión de proyectos</span>
-        <span class="chip">Becas</span>
-        <span class="chip">Congresos y constancias</span>
-        <span class="chip">Validador QR</span>
-        <span class="chip">Producción científica</span>
-        <span class="chip">Catálogo digital</span>
-        <span class="chip">Portal público de CTI</span>
-        <span class="chip">Solicitudes y notificaciones</span>
-        <span class="chip">Archivos y repositorio</span>
-        <span class="chip">Soporte y mantenimiento</span>
+      <div class="chips" aria-label="Módulos del SGI" data-i18n-aria="chipsAria">
+        <span class="chip" data-i18n="chip1">Censo de investigadores</span>
+        <span class="chip" data-i18n="chip2">Perfil de autoservicio</span>
+        <span class="chip" data-i18n="chip3">Gestión de proyectos</span>
+        <span class="chip" data-i18n="chip4">Becas</span>
+        <span class="chip" data-i18n="chip5">Congresos y constancias</span>
+        <span class="chip" data-i18n="chip6">Validador QR</span>
+        <span class="chip" data-i18n="chip7">Producción científica</span>
+        <span class="chip" data-i18n="chip8">Catálogo digital</span>
+        <span class="chip" data-i18n="chip9">Portal público de CTI</span>
+        <span class="chip" data-i18n="chip10">Solicitudes y notificaciones</span>
+        <span class="chip" data-i18n="chip11">Archivos y repositorio</span>
+        <span class="chip" data-i18n="chip12">Soporte y mantenimiento</span>
       </div>
     </section>
 
     <section>
       <div class="sec-head">
         <div>
-          <p class="idx">03 · Otro sistema</p>
+          <p class="idx" data-i18n="otherIdx">03 · Otro sistema</p>
           <h2>Recarga Veloz SA</h2>
         </div>
       </div>
       <div class="grid-2">
         <article class="card">
-          <h3>Gestión operativa</h3>
-          <p>Sistema para administración de equipos tecnológicos, reportes, facturas y control de mantenimientos. El mismo criterio que en el SGI: un flujo claro para quien opera el día a día, no solo una pantalla bonita.</p>
+          <h3 data-i18n="otherTitle1">Gestión operativa</h3>
+          <p data-i18n="otherText1">Sistema para administración de equipos tecnológicos, reportes, facturas y control de mantenimientos. El mismo criterio que en el SGI: un flujo claro para quien opera el día a día, no solo una pantalla bonita.</p>
         </article>
         <article class="card">
-          <h3>Forma de trabajo</h3>
-          <p>Entiendo el proceso antes de escribir código, sigo la arquitectura del proyecto, pruebo el flujo completo y dejo el cambio en un estado que otra persona pueda mantener.</p>
+          <h3 data-i18n="otherTitle2">Forma de trabajo</h3>
+          <p data-i18n="otherText2">Entiendo el proceso antes de escribir código, sigo la arquitectura del proyecto, pruebo el flujo completo y dejo el cambio en un estado que otra persona pueda mantener.</p>
         </article>
       </div>
     </section>
@@ -371,34 +477,34 @@
     <section>
       <div class="sec-head">
         <div>
-          <p class="idx">04 · Divulgación</p>
-          <h2>Congresos, documentación y difusión</h2>
+          <p class="idx" data-i18n="divIdx">04 · Divulgación</p>
+          <h2 data-i18n="divTitle">Congresos, documentación y difusión</h2>
         </div>
       </div>
       <div class="grid-2">
         <article class="card">
-          <h3>COMPDES 2026 · El Salvador</h3>
-          <p>Expositor del SGI-UNAH en el XIX Congreso Iberoamericano de Computación para el Desarrollo, Universidad de El Salvador, San Salvador, 22 al 24 de julio de 2026. La ponencia recorre el problema de gestionar investigación en una macrouniversidad, la arquitectura, la plataforma en producción y el impacto en tiempos de gestión.</p>
+          <h3 data-i18n="divCard1Title">COMPDES 2026 · El Salvador</h3>
+          <p data-i18n="divCard1Text">Expositor del SGI-UNAH en el XIX Congreso Iberoamericano de Computación para el Desarrollo, Universidad de El Salvador, San Salvador, 22 al 24 de julio de 2026. La ponencia recorre el problema de gestionar investigación en una macrouniversidad, la arquitectura, la plataforma en producción y el impacto en tiempos de gestión.</p>
         </article>
         <article class="card">
-          <h3>CEAT 2026 · UNAH</h3>
-          <p>Participación en el Congreso Internacional de Economía, Administración y Tecnología (CEAT-2026), Facultad de Ciencias Económicas, Administrativas y Contables. Ponencia: «Sistema de Gestión de la Investigación de la UNAH - Transformación digital con un enfoque de Ciencia Abierta».</p>
+          <h3 data-i18n="divCard2Title">CEAT 2026 · UNAH</h3>
+          <p data-i18n="divCard2Text">Participación en el Congreso Internacional de Economía, Administración y Tecnología (CEAT-2026), Facultad de Ciencias Económicas, Administrativas y Contables. Ponencia: «Sistema de Gestión de la Investigación de la UNAH - Transformación digital con un enfoque de Ciencia Abierta».</p>
         </article>
         <article class="card">
-          <h3>Documentación técnica del SGI</h3>
-          <p>Portal de documentación técnica del Sistema de Gestión de la Investigación: arquitectura, modelos de base de datos, flujos de módulos en producción, control de versiones y roadmap, con búsqueda centralizada para el equipo de desarrollo y soporte.</p>
+          <h3 data-i18n="divCard3Title">Documentación técnica del SGI</h3>
+          <p data-i18n="divCard3Text">Portal de documentación técnica del Sistema de Gestión de la Investigación: arquitectura, modelos de base de datos, flujos de módulos en producción, control de versiones y roadmap, con búsqueda centralizada para el equipo de desarrollo y soporte.</p>
         </article>
         <article class="card">
-          <h3>Caso de estudio · AGENTS.md</h3>
-          <p>Caso de estudio público sobre ingeniería de contexto y arquitectura de agentes para un sistema institucional de más de 800.000 líneas: cómo un <code>AGENTS.md</code> da control preciso a la IA en lugar de dejarla adivinar. <a href="https://leonel59.github.io/IA-Agent/">leonel59.github.io/IA-Agent</a></p>
+          <h3 data-i18n="divCard4Title">Caso de estudio · AGENTS.md</h3>
+          <p data-i18n-html="divCard4Text">Caso de estudio público sobre ingeniería de contexto y arquitectura de agentes para un sistema institucional de más de 800.000 líneas: cómo un <code>AGENTS.md</code> da control preciso a la IA en lugar de dejarla adivinar. <a href="https://leonel59.github.io/IA-Agent/">leonel59.github.io/IA-Agent</a></p>
         </article>
         <article class="card">
-          <h3>Capacitaciones UNAH</h3>
-          <p>Sesiones de formación sobre el SGI en distintas facultades y campus: cómo registrar, dar seguimiento y consultar la investigación sin volver a hojas sueltas y correos.</p>
+          <h3 data-i18n="divCard5Title">Capacitaciones UNAH</h3>
+          <p data-i18n="divCard5Text">Sesiones de formación sobre el SGI en distintas facultades y campus: cómo registrar, dar seguimiento y consultar la investigación sin volver a hojas sueltas y correos.</p>
         </article>
         <article class="card">
-          <h3>Diseño, portal y comunicación</h3>
-          <p>Anuncios y piezas gráficas del lanzamiento, presentaciones para públicos técnicos y académicos, y un portal público para explorar temas, proyectos y aporte a los ODS de la investigación UNAH.</p>
+          <h3 data-i18n="divCard6Title">Diseño, portal y comunicación</h3>
+          <p data-i18n="divCard6Text">Anuncios y piezas gráficas del lanzamiento, presentaciones para públicos técnicos y académicos, y un portal público para explorar temas, proyectos y aporte a los ODS de la investigación UNAH.</p>
         </article>
       </div>
     </section>
@@ -406,55 +512,55 @@
     <section>
       <div class="sec-head">
         <div>
-          <p class="idx">05 · Herramientas</p>
-          <h2>Stack de trabajo</h2>
+          <p class="idx" data-i18n="stackIdx">05 · Herramientas</p>
+          <h2 data-i18n="stackTitle">Stack de trabajo</h2>
         </div>
-        <p>Lo que uso para construir, asegurar y explicar el sistema</p>
+        <p data-i18n="stackNote">Lo que uso para construir, asegurar y explicar el sistema</p>
       </div>
       <div class="stack">
         <article>
-          <h3>Lenguajes</h3>
-          <p>TypeScript, JavaScript, SQL, HTML y CSS. Python para apoyo y análisis, aparte del núcleo del SGI.</p>
+          <h3 data-i18n="stack1Title">Lenguajes</h3>
+          <p data-i18n="stack1Text">TypeScript, JavaScript, SQL, HTML y CSS. Python para apoyo y análisis, aparte del núcleo del SGI.</p>
         </article>
         <article>
           <h3>Frontend</h3>
-          <p>Angular 18, Angular Material, PrimeNG, RxJS, Chart.js, diseño adaptable, PWA y base móvil con Capacitor.</p>
+          <p data-i18n="stack2Text">Angular 18, Angular Material, PrimeNG, RxJS, Chart.js, diseño adaptable, PWA y base móvil con Capacitor.</p>
         </article>
         <article>
           <h3>Backend</h3>
-          <p>Node.js, Express, APIs REST, JWT, express-validator, bcrypt, generación de PDF y Excel, correo con Nodemailer.</p>
+          <p data-i18n="stack3Text">Node.js, Express, APIs REST, JWT, express-validator, bcrypt, generación de PDF y Excel, correo con Nodemailer.</p>
         </article>
         <article>
-          <h3>Datos</h3>
-          <p>SQL Server, procedimientos almacenados, Redis para caché y sesiones auxiliares, modelado de procesos institucionales e importación de información.</p>
+          <h3 data-i18n="stack4Title">Datos</h3>
+          <p data-i18n="stack4Text">SQL Server, procedimientos almacenados, Redis para caché y sesiones auxiliares, modelado de procesos institucionales e importación de información.</p>
         </article>
         <article>
-          <h3>Infraestructura</h3>
-          <p>Linux (Fedora) como entorno principal. Docker con múltiples contenedores para bases de datos, Redis y servicios de apoyo en desarrollo y pruebas.</p>
+          <h3 data-i18n="stack5Title">Infraestructura</h3>
+          <p data-i18n="stack5Text">Linux (Fedora) como entorno principal. Docker con múltiples contenedores para bases de datos, Redis y servicios de apoyo en desarrollo y pruebas.</p>
         </article>
         <article>
-          <h3>Nube e identidad</h3>
-          <p>Azure AD para acceso institucional, Amazon S3 para archivos, Firebase y notificaciones web push.</p>
+          <h3 data-i18n="stack6Title">Nube e identidad</h3>
+          <p data-i18n="stack6Text">Azure AD para acceso institucional, Amazon S3 para archivos, Firebase y notificaciones web push.</p>
         </article>
         <article>
-          <h3>Calidad y seguridad</h3>
-          <p>Pruebas de autenticación, sesiones y roles. Revisión de flujos, validación de archivos, control de accesos y cifrado de mensajería.</p>
+          <h3 data-i18n="stack7Title">Calidad y seguridad</h3>
+          <p data-i18n="stack7Text">Pruebas de autenticación, sesiones y roles. Revisión de flujos, validación de archivos, control de accesos y cifrado de mensajería.</p>
         </article>
         <article>
-          <h3>Entrega</h3>
-          <p>Git, GitHub y GitLab. Ramas de desarrollo, versión de producción y separación entre desarrollo, pruebas y operación.</p>
+          <h3 data-i18n="stack8Title">Entrega</h3>
+          <p data-i18n="stack8Text">Git, GitHub y GitLab. Ramas de desarrollo, versión de producción y separación entre desarrollo, pruebas y operación.</p>
         </article>
         <article>
-          <h3>Idiomas</h3>
-          <p>Español nativo. Inglés avanzado e inglés técnico para documentación, APIs, lectura de especificaciones y trabajo con herramientas de desarrollo.</p>
+          <h3 data-i18n="stack9Title">Idiomas</h3>
+          <p data-i18n="stack9Text">Español nativo. Inglés avanzado e inglés técnico para documentación, APIs, lectura de especificaciones y trabajo con herramientas de desarrollo.</p>
         </article>
         <article>
-          <h3>Comunicación</h3>
-          <p>Presentaciones, piezas gráficas, documentación técnica, manuales de uso y ofimática para informes: Word, Excel y PowerPoint.</p>
+          <h3 data-i18n="stack10Title">Comunicación</h3>
+          <p data-i18n="stack10Text">Presentaciones, piezas gráficas, documentación técnica, manuales de uso y ofimática para informes: Word, Excel y PowerPoint.</p>
         </article>
         <article>
-          <h3>Producto</h3>
-          <p>Reingeniería de módulos ya existentes, mejora continua, atención a usabilidad y documentación para quien da soporte después.</p>
+          <h3 data-i18n="stack11Title">Producto</h3>
+          <p data-i18n="stack11Text">Reingeniería de módulos ya existentes, mejora continua, atención a usabilidad y documentación para quien da soporte después.</p>
         </article>
       </div>
     </section>
@@ -462,17 +568,17 @@
     <section>
       <div class="sec-head">
         <div>
-          <p class="idx">06 · Formación</p>
-          <h2>Estudios</h2>
+          <p class="idx" data-i18n="eduIdx">06 · Formación</p>
+          <h2 data-i18n="eduTitle">Estudios</h2>
         </div>
       </div>
       <div class="job">
-        <p class="when"><strong>Licenciatura</strong>Enero 2020 – julio 2025<br>Informática Administrativa</p>
+        <p class="when"><strong data-i18n="eduDegree">Licenciatura</strong><span data-i18n="eduDates">Enero 2020 – julio 2025</span><br><span data-i18n="eduProgram">Informática Administrativa</span></p>
         <div>
-          <h3>Universidad Nacional Autónoma de Honduras</h3>
-          <p class="org">Formación de pregrado en informática administrativa, aplicada en la práctica profesional dentro de la DICIHT.</p>
-          <p>La práctica se concentró en desarrollo de software institucional: del módulo al lanzamiento, con usuarios reales de la universidad.</p>
-          <p><a href="https://validador.unah.edu.hn/?llavePr=278CCC0C-33B3-40B1-8C6C-E7438351A6E8&amp;llavePu=376F037F-5BE3-4BE5-812B-A84A102D2476">Título verificable en el validador de la UNAH</a></p>
+          <h3 data-i18n="eduUni">Universidad Nacional Autónoma de Honduras</h3>
+          <p class="org" data-i18n="eduOrg">Formación de pregrado en informática administrativa, aplicada en la práctica profesional dentro de la DICIHT.</p>
+          <p data-i18n="eduText">La práctica se concentró en desarrollo de software institucional: del módulo al lanzamiento, con usuarios reales de la universidad.</p>
+          <p><a href="https://validador.unah.edu.hn/?llavePr=278CCC0C-33B3-40B1-8C6C-E7438351A6E8&amp;llavePu=376F037F-5BE3-4BE5-812B-A84A102D2476" data-i18n="eduLink">Título verificable en el validador de la UNAH</a></p>
           <p class="note url-line">https://validador.unah.edu.hn/?llavePr=278CCC0C-33B3-40B1-8C6C-E7438351A6E8&amp;llavePu=376F037F-5BE3-4BE5-812B-A84A102D2476</p>
         </div>
       </div>
@@ -481,21 +587,21 @@
     <section>
       <div class="sec-head">
         <div>
-          <p class="idx">07 · Evidencias</p>
-          <h2>Enlaces públicos</h2>
+          <p class="idx" data-i18n="linksIdx">07 · Evidencias</p>
+          <h2 data-i18n="linksTitle">Enlaces públicos</h2>
         </div>
       </div>
       <div class="links">
-        <a href="https://validador.unah.edu.hn/?llavePr=278CCC0C-33B3-40B1-8C6C-E7438351A6E8&amp;llavePu=376F037F-5BE3-4BE5-812B-A84A102D2476">Validador del título<small>Licenciatura en Informática Administrativa · UNAH</small></a>
-        <a href="https://sgi.unah.edu.hn">sgi.unah.edu.hn<small>Sistema en producción</small></a>
-        <a href="https://leonel59.github.io/presentacion-compdes-2026/">Presentación COMPDES 2026<small>Ponencia del SGI-UNAH en El Salvador</small></a>
-        <a href="https://leonel59.github.io/IA-Agent/">Caso de estudio · AGENTS.md<small>Ingeniería de contexto para el SGI institucional</small></a>
-        <a href="https://leonel59.github.io/Presentaci-nPractica-Leonel/">Informe visual de práctica<small>Aporte personal al SGI y al lanzamiento</small></a>
-        <a href="https://leonel59.github.io/PortalInvestigaci-nSGI/">Portal de investigación UNAH<small>Temas, proyectos y ODS</small></a>
-        <a href="https://leonel59.github.io/Llmejiar-Portafolio/">Portafolio personal<small>Perfil, stack y sistemas</small></a>
-        <a href="https://github.com/Leonel59">GitHub · Leonel59<small>Repositorios públicos</small></a>
-        <a href="https://gitlab.com/Leonel59">GitLab · Leonel59<small>Trabajo de desarrollo</small></a>
-        <a href="https://drive.google.com/drive/folders/1UQ6ujuSW9Pt1Fnp05nKdJJ116gRxrGIZ">Fotografías del lanzamiento<small>Carpeta de evidencias del SGI UNAH</small></a>
+        <a href="https://validador.unah.edu.hn/?llavePr=278CCC0C-33B3-40B1-8C6C-E7438351A6E8&amp;llavePu=376F037F-5BE3-4BE5-812B-A84A102D2476"><span data-i18n="link1">Validador del título</span><small data-i18n="link1s">Licenciatura en Informática Administrativa · UNAH</small></a>
+        <a href="https://sgi.unah.edu.hn">sgi.unah.edu.hn<small data-i18n="link2s">Sistema en producción</small></a>
+        <a href="https://leonel59.github.io/presentacion-compdes-2026/"><span data-i18n="link3">Presentación COMPDES 2026</span><small data-i18n="link3s">Ponencia del SGI-UNAH en El Salvador</small></a>
+        <a href="https://leonel59.github.io/IA-Agent/"><span data-i18n="link4">Caso de estudio · AGENTS.md</span><small data-i18n="link4s">Ingeniería de contexto para el SGI institucional</small></a>
+        <a href="https://leonel59.github.io/Presentaci-nPractica-Leonel/"><span data-i18n="link5">Informe visual de práctica</span><small data-i18n="link5s">Aporte personal al SGI y al lanzamiento</small></a>
+        <a href="https://leonel59.github.io/PortalInvestigaci-nSGI/"><span data-i18n="link6">Portal de investigación UNAH</span><small data-i18n="link6s">Temas, proyectos y ODS</small></a>
+        <a href="https://leonel59.github.io/Llmejiar-Portafolio/"><span data-i18n="link7">Portafolio personal</span><small data-i18n="link7s">Perfil, stack y sistemas</small></a>
+        <a href="https://github.com/Leonel59">GitHub · Leonel59<small data-i18n="link8s">Repositorios públicos</small></a>
+        <a href="https://gitlab.com/Leonel59">GitLab · Leonel59<small data-i18n="link9s">Trabajo de desarrollo</small></a>
+        <a href="https://drive.google.com/drive/folders/1UQ6ujuSW9Pt1Fnp05nKdJJ116gRxrGIZ"><span data-i18n="link10">Fotografías del lanzamiento</span><small data-i18n="link10s">Carpeta de evidencias del SGI UNAH</small></a>
       </div>
     </section>
 
@@ -509,9 +615,312 @@
       </div>
       <div class="brand-meta">
         <span>Luis Leonel Mejía Romero</span>
-        <span>Currículum para uso general · 2026</span>
+        <span data-i18n="footerMeta">Currículum para uso general · 2026</span>
       </div>
     </footer>
   </main>
+
+  <script>
+    (function () {
+      var dict = {
+        es: {
+          docTitle: "Luis Leonel Mejía Romero · Currículum",
+          themeLight: "Claro",
+          themeDark: "Oscuro",
+          toolbarAria: "Controles del currículum",
+          langGroupAria: "Idioma",
+          themeGroupAria: "Tema",
+          kicker: "Desarrollador full stack · Honduras",
+          role: "Construyo sistemas web institucionales de punta a punta: interfaz, API, datos, seguridad y el momento en que el sistema sale a producción y la gente lo usa.",
+          phone: "Teléfono",
+          email: "Correo",
+          emailInst: "Correo institucional",
+          profileTitle: "Perfil",
+          profileLead: 'Desarrollador full stack con un año de experiencia en la Dirección de Investigación Científica, Humanística y Tecnológica (DICIHT) de la Universidad Nacional Autónoma de Honduras. Fui uno de los tres desarrolladores principales del Sistema de Gestión de la Investigación (SGI): reingeniería de módulos, seguridad, calidad de los flujos, capacitación a usuarios y lanzamiento a producción de <a href="https://sgi.unah.edu.hn">sgi.unah.edu.hn</a>. Trabajo con Angular, TypeScript, Node.js y SQL Server, y cierro el ciclo con presentaciones, piezas gráficas y documentación que otras personas pueden entender.',
+          expIdx: "02 · Experiencia",
+          expDates: "Noviembre 2025 – actualidad",
+          expRole: "Desarrollador full stack",
+          expOrg: "Dirección de Investigación Científica, Humanística y Tecnológica",
+          expUni: "Universidad Nacional Autónoma de Honduras",
+          expOrgLine: "Uno de los tres desarrolladores principales del Sistema de Gestión de la Investigación.",
+          exp1: "Desarrollé frontend y backend del SGI: pantallas en Angular 18, APIs en Node.js y Express, y persistencia en SQL Server con procedimientos almacenados.",
+          exp2: "Reestructuré el módulo de proyectos de investigación: administración, investigadores, validaciones y el recorrido desde la formulación hasta el informe y la constancia.",
+          exp3: "Integré el módulo de becas: solicitudes, documentos, seguimientos y desembolsos, con coherencia entre interfaz y API.",
+          exp4: "Evolucioné el portal público de la investigación: landing, portafolio y consulta abierta de la producción institucional.",
+          exp5: "Participé en el lanzamiento y la estabilización de la versión en producción (línea SGI-V1.0.0), con corrección de incidencias sobre un sistema ya en uso.",
+          exp6: "Reforcé la seguridad de acceso: autenticación con JWT, inicio de sesión institucional con Azure AD, hash de contraseñas, control de sesiones, límite de intentos y validación de archivos.",
+          exp7: "Apliqué cifrado en mensajería interna y cuidé entornos separados de desarrollo, pruebas y producción, con control de versiones en GitLab.",
+          exp8: "Hice control de calidad de flujos críticos: autenticación, sesiones, roles, solicitudes y estados de carga, vacío y error antes de dar un cambio por cerrado.",
+          exp9: "Preparé reportes, constancias en PDF, carga y exportación de Excel, notificaciones por correo y avisos push.",
+          exp10: "Capacité a usuarios del SGI en facultades y campus universitarios: registro, seguimiento de proyectos y uso cotidiano de la plataforma.",
+          exp11: "Diseñé anuncios y piezas gráficas para la difusión del sistema, y armé presentaciones del producto para públicos técnicos y académicos.",
+          exp12: "Publiqué un portal de divulgación de la investigación UNAH, organizado por temas y Objetivos de Desarrollo Sostenible, para que alguien externo encuentre proyectos e investigadores.",
+          exp13: "Elaboré la documentación técnica completa del SGI: arquitectura, modelos de datos, flujos de módulos en producción, control de versiones y hoja de ruta, en un portal consultable con buscador.",
+          exp14: 'Documenté un caso de estudio de ingeniería de contexto y <code>AGENTS.md</code> para orientar agentes de IA sobre un sistema institucional de gran escala.',
+          exp15: "Trabajo en Linux (Fedora) con múltiples contenedores Docker para bases de datos, Redis y servicios auxiliares del entorno de desarrollo y pruebas.",
+          chipsAria: "Módulos del SGI",
+          chip1: "Censo de investigadores",
+          chip2: "Perfil de autoservicio",
+          chip3: "Gestión de proyectos",
+          chip4: "Becas",
+          chip5: "Congresos y constancias",
+          chip6: "Validador QR",
+          chip7: "Producción científica",
+          chip8: "Catálogo digital",
+          chip9: "Portal público de CTI",
+          chip10: "Solicitudes y notificaciones",
+          chip11: "Archivos y repositorio",
+          chip12: "Soporte y mantenimiento",
+          otherIdx: "03 · Otro sistema",
+          otherTitle1: "Gestión operativa",
+          otherText1: "Sistema para administración de equipos tecnológicos, reportes, facturas y control de mantenimientos. El mismo criterio que en el SGI: un flujo claro para quien opera el día a día, no solo una pantalla bonita.",
+          otherTitle2: "Forma de trabajo",
+          otherText2: "Entiendo el proceso antes de escribir código, sigo la arquitectura del proyecto, pruebo el flujo completo y dejo el cambio en un estado que otra persona pueda mantener.",
+          divIdx: "04 · Divulgación",
+          divTitle: "Congresos, documentación y difusión",
+          divCard1Title: "COMPDES 2026 · El Salvador",
+          divCard1Text: "Expositor del SGI-UNAH en el XIX Congreso Iberoamericano de Computación para el Desarrollo, Universidad de El Salvador, San Salvador, 22 al 24 de julio de 2026. La ponencia recorre el problema de gestionar investigación en una macrouniversidad, la arquitectura, la plataforma en producción y el impacto en tiempos de gestión.",
+          divCard2Title: "CEAT 2026 · UNAH",
+          divCard2Text: "Participación en el Congreso Internacional de Economía, Administración y Tecnología (CEAT-2026), Facultad de Ciencias Económicas, Administrativas y Contables. Ponencia: «Sistema de Gestión de la Investigación de la UNAH - Transformación digital con un enfoque de Ciencia Abierta».",
+          divCard3Title: "Documentación técnica del SGI",
+          divCard3Text: "Portal de documentación técnica del Sistema de Gestión de la Investigación: arquitectura, modelos de base de datos, flujos de módulos en producción, control de versiones y roadmap, con búsqueda centralizada para el equipo de desarrollo y soporte.",
+          divCard4Title: "Caso de estudio · AGENTS.md",
+          divCard4Text: 'Caso de estudio público sobre ingeniería de contexto y arquitectura de agentes para un sistema institucional de más de 800.000 líneas: cómo un <code>AGENTS.md</code> da control preciso a la IA en lugar de dejarla adivinar. <a href="https://leonel59.github.io/IA-Agent/">leonel59.github.io/IA-Agent</a>',
+          divCard5Title: "Capacitaciones UNAH",
+          divCard5Text: "Sesiones de formación sobre el SGI en distintas facultades y campus: cómo registrar, dar seguimiento y consultar la investigación sin volver a hojas sueltas y correos.",
+          divCard6Title: "Diseño, portal y comunicación",
+          divCard6Text: "Anuncios y piezas gráficas del lanzamiento, presentaciones para públicos técnicos y académicos, y un portal público para explorar temas, proyectos y aporte a los ODS de la investigación UNAH.",
+          stackIdx: "05 · Herramientas",
+          stackTitle: "Stack de trabajo",
+          stackNote: "Lo que uso para construir, asegurar y explicar el sistema",
+          stack1Title: "Lenguajes",
+          stack1Text: "TypeScript, JavaScript, SQL, HTML y CSS. Python para apoyo y análisis, aparte del núcleo del SGI.",
+          stack2Text: "Angular 18, Angular Material, PrimeNG, RxJS, Chart.js, diseño adaptable, PWA y base móvil con Capacitor.",
+          stack3Text: "Node.js, Express, APIs REST, JWT, express-validator, bcrypt, generación de PDF y Excel, correo con Nodemailer.",
+          stack4Title: "Datos",
+          stack4Text: "SQL Server, procedimientos almacenados, Redis para caché y sesiones auxiliares, modelado de procesos institucionales e importación de información.",
+          stack5Title: "Infraestructura",
+          stack5Text: "Linux (Fedora) como entorno principal. Docker con múltiples contenedores para bases de datos, Redis y servicios de apoyo en desarrollo y pruebas.",
+          stack6Title: "Nube e identidad",
+          stack6Text: "Azure AD para acceso institucional, Amazon S3 para archivos, Firebase y notificaciones web push.",
+          stack7Title: "Calidad y seguridad",
+          stack7Text: "Pruebas de autenticación, sesiones y roles. Revisión de flujos, validación de archivos, control de accesos y cifrado de mensajería.",
+          stack8Title: "Entrega",
+          stack8Text: "Git, GitHub y GitLab. Ramas de desarrollo, versión de producción y separación entre desarrollo, pruebas y operación.",
+          stack9Title: "Idiomas",
+          stack9Text: "Español nativo. Inglés avanzado e inglés técnico para documentación, APIs, lectura de especificaciones y trabajo con herramientas de desarrollo.",
+          stack10Title: "Comunicación",
+          stack10Text: "Presentaciones, piezas gráficas, documentación técnica, manuales de uso y ofimática para informes: Word, Excel y PowerPoint.",
+          stack11Title: "Producto",
+          stack11Text: "Reingeniería de módulos ya existentes, mejora continua, atención a usabilidad y documentación para quien da soporte después.",
+          eduIdx: "06 · Formación",
+          eduTitle: "Estudios",
+          eduDegree: "Licenciatura",
+          eduDates: "Enero 2020 – julio 2025",
+          eduProgram: "Informática Administrativa",
+          eduUni: "Universidad Nacional Autónoma de Honduras",
+          eduOrg: "Formación de pregrado en informática administrativa, aplicada en la práctica profesional dentro de la DICIHT.",
+          eduText: "La práctica se concentró en desarrollo de software institucional: del módulo al lanzamiento, con usuarios reales de la universidad.",
+          eduLink: "Título verificable en el validador de la UNAH",
+          linksIdx: "07 · Evidencias",
+          linksTitle: "Enlaces públicos",
+          link1: "Validador del título",
+          link1s: "Licenciatura en Informática Administrativa · UNAH",
+          link2s: "Sistema en producción",
+          link3: "Presentación COMPDES 2026",
+          link3s: "Ponencia del SGI-UNAH en El Salvador",
+          link4: "Caso de estudio · AGENTS.md",
+          link4s: "Ingeniería de contexto para el SGI institucional",
+          link5: "Informe visual de práctica",
+          link5s: "Aporte personal al SGI y al lanzamiento",
+          link6: "Portal de investigación UNAH",
+          link6s: "Temas, proyectos y ODS",
+          link7: "Portafolio personal",
+          link7s: "Perfil, stack y sistemas",
+          link8s: "Repositorios públicos",
+          link9s: "Trabajo de desarrollo",
+          link10: "Fotografías del lanzamiento",
+          link10s: "Carpeta de evidencias del SGI UNAH",
+          footerMeta: "Currículum para uso general · 2026"
+        },
+        en: {
+          docTitle: "Luis Leonel Mejía Romero · Résumé",
+          themeLight: "Light",
+          themeDark: "Dark",
+          toolbarAria: "Résumé controls",
+          langGroupAria: "Language",
+          themeGroupAria: "Theme",
+          kicker: "Full-stack developer · Honduras",
+          role: "I build institutional web systems end to end: interface, API, data, security, and the moment the system goes to production and people actually use it.",
+          phone: "Phone",
+          email: "Email",
+          emailInst: "Institutional email",
+          profileTitle: "Profile",
+          profileLead: 'Full-stack developer with one year of experience at the Directorate of Scientific, Humanistic and Technological Research (DICIHT) of the National Autonomous University of Honduras. I was one of the three lead developers of the Research Management System (SGI): module reengineering, security, workflow quality, user training, and production launch of <a href="https://sgi.unah.edu.hn">sgi.unah.edu.hn</a>. I work with Angular, TypeScript, Node.js and SQL Server, and I close the loop with presentations, visual assets and documentation that other people can understand.',
+          expIdx: "02 · Experience",
+          expDates: "November 2025 – present",
+          expRole: "Full-stack developer",
+          expOrg: "Directorate of Scientific, Humanistic and Technological Research",
+          expUni: "National Autonomous University of Honduras",
+          expOrgLine: "One of the three lead developers of the Research Management System.",
+          exp1: "Built SGI frontend and backend: Angular 18 screens, Node.js/Express APIs, and SQL Server persistence with stored procedures.",
+          exp2: "Restructured the research projects module: administration, researchers, validations and the path from proposal to report and certificate.",
+          exp3: "Integrated the scholarships module: applications, documents, follow-ups and disbursements, keeping UI and API consistent.",
+          exp4: "Evolved the public research portal: landing, portfolio and open consultation of institutional research output.",
+          exp5: "Helped launch and stabilize the production release (SGI-V1.0.0 line), fixing issues on a system already in use.",
+          exp6: "Hardened access security: JWT authentication, institutional sign-in with Azure AD, password hashing, session control, attempt limits and file validation.",
+          exp7: "Applied encryption to internal messaging and kept separate development, testing and production environments, with version control in GitLab.",
+          exp8: "Ran quality checks on critical flows: authentication, sessions, roles, requests and loading, empty and error states before closing a change.",
+          exp9: "Prepared reports, PDF certificates, Excel import/export, email notifications and push alerts.",
+          exp10: "Trained SGI users across faculties and campuses: registration, project tracking and everyday use of the platform.",
+          exp11: "Designed announcements and visual pieces for system outreach, and built product presentations for technical and academic audiences.",
+          exp12: "Published a UNAH research outreach portal organized by topics and Sustainable Development Goals, so outsiders can find projects and researchers.",
+          exp13: "Wrote complete SGI technical documentation: architecture, data models, production module flows, version control and roadmap, in a searchable portal.",
+          exp14: 'Documented a context-engineering case study and <code>AGENTS.md</code> to guide AI agents on a large-scale institutional system.',
+          exp15: "Work on Linux (Fedora) with multiple Docker containers for databases, Redis and supporting services in development and testing.",
+          chipsAria: "SGI modules",
+          chip1: "Researcher census",
+          chip2: "Self-service profile",
+          chip3: "Project management",
+          chip4: "Scholarships",
+          chip5: "Congresses and certificates",
+          chip6: "QR validator",
+          chip7: "Scientific output",
+          chip8: "Digital catalog",
+          chip9: "Public STI portal",
+          chip10: "Requests and notifications",
+          chip11: "Files and repository",
+          chip12: "Support and maintenance",
+          otherIdx: "03 · Other system",
+          otherTitle1: "Operations management",
+          otherText1: "System for managing technology equipment, reports, invoices and maintenance control. Same standard as SGI: a clear flow for day-to-day operators, not just a pretty screen.",
+          otherTitle2: "Working approach",
+          otherText2: "I understand the process before writing code, follow the project architecture, test the full flow and leave the change in a state someone else can maintain.",
+          divIdx: "04 · Outreach",
+          divTitle: "Conferences, documentation and communication",
+          divCard1Title: "COMPDES 2026 · El Salvador",
+          divCard1Text: "Presenter of SGI-UNAH at the 19th Ibero-American Congress on Computing for Development, University of El Salvador, San Salvador, July 22–24, 2026. The talk covers managing research in a mega-university, the architecture, the production platform and the impact on turnaround times.",
+          divCard2Title: "CEAT 2026 · UNAH",
+          divCard2Text: "Participation in the International Congress on Economics, Administration and Technology (CEAT-2026), Faculty of Economic, Administrative and Accounting Sciences. Talk: “Research Management System of UNAH - Digital transformation with an Open Science approach”.",
+          divCard3Title: "SGI technical documentation",
+          divCard3Text: "Technical documentation portal for the Research Management System: architecture, database models, production module flows, version control and roadmap, with centralized search for development and support teams.",
+          divCard4Title: "Case study · AGENTS.md",
+          divCard4Text: 'Public case study on context engineering and agent architecture for an institutional system of more than 800,000 lines: how an <code>AGENTS.md</code> gives AI precise control instead of letting it guess. <a href="https://leonel59.github.io/IA-Agent/">leonel59.github.io/IA-Agent</a>',
+          divCard5Title: "UNAH training sessions",
+          divCard5Text: "Training sessions on SGI across faculties and campuses: how to register, track and consult research without going back to scattered sheets and emails.",
+          divCard6Title: "Design, portal and communication",
+          divCard6Text: "Launch announcements and visual assets, presentations for technical and academic audiences, and a public portal to explore topics, projects and SDG contributions of UNAH research.",
+          stackIdx: "05 · Tools",
+          stackTitle: "Working stack",
+          stackNote: "What I use to build, secure and explain the system",
+          stack1Title: "Languages",
+          stack1Text: "TypeScript, JavaScript, SQL, HTML and CSS. Python for support and analysis, outside the SGI core.",
+          stack2Text: "Angular 18, Angular Material, PrimeNG, RxJS, Chart.js, responsive design, PWA and mobile foundation with Capacitor.",
+          stack3Text: "Node.js, Express, REST APIs, JWT, express-validator, bcrypt, PDF and Excel generation, email with Nodemailer.",
+          stack4Title: "Data",
+          stack4Text: "SQL Server, stored procedures, Redis for cache and auxiliary sessions, modeling of institutional processes and data import.",
+          stack5Title: "Infrastructure",
+          stack5Text: "Linux (Fedora) as the main environment. Docker with multiple containers for databases, Redis and supporting services in development and testing.",
+          stack6Title: "Cloud and identity",
+          stack6Text: "Azure AD for institutional access, Amazon S3 for files, Firebase and web push notifications.",
+          stack7Title: "Quality and security",
+          stack7Text: "Authentication, session and role testing. Flow review, file validation, access control and messaging encryption.",
+          stack8Title: "Delivery",
+          stack8Text: "Git, GitHub and GitLab. Development branches, production release and separation between development, testing and operations.",
+          stack9Title: "Languages",
+          stack9Text: "Native Spanish. Advanced English and technical English for documentation, APIs, reading specs and working with development tools.",
+          stack10Title: "Communication",
+          stack10Text: "Presentations, visual assets, technical documentation, user manuals and office tools for reports: Word, Excel and PowerPoint.",
+          stack11Title: "Product",
+          stack11Text: "Reengineering of existing modules, continuous improvement, usability focus and documentation for whoever supports the system later.",
+          eduIdx: "06 · Education",
+          eduTitle: "Studies",
+          eduDegree: "Bachelor’s degree",
+          eduDates: "January 2020 – July 2025",
+          eduProgram: "Administrative Computing",
+          eduUni: "National Autonomous University of Honduras",
+          eduOrg: "Undergraduate training in administrative computing, applied in professional practice inside DICIHT.",
+          eduText: "The internship focused on institutional software development: from module to launch, with real university users.",
+          eduLink: "Degree verifiable in the UNAH validator",
+          linksIdx: "07 · Evidence",
+          linksTitle: "Public links",
+          link1: "Degree validator",
+          link1s: "Bachelor’s in Administrative Computing · UNAH",
+          link2s: "Production system",
+          link3: "COMPDES 2026 presentation",
+          link3s: "SGI-UNAH talk in El Salvador",
+          link4: "Case study · AGENTS.md",
+          link4s: "Context engineering for the institutional SGI",
+          link5: "Visual internship report",
+          link5s: "Personal contribution to SGI and launch",
+          link6: "UNAH research portal",
+          link6s: "Topics, projects and SDGs",
+          link7: "Personal portfolio",
+          link7s: "Profile, stack and systems",
+          link8s: "Public repositories",
+          link9s: "Development work",
+          link10: "Launch photographs",
+          link10s: "SGI UNAH evidence folder",
+          footerMeta: "Résumé for general use · 2026"
+        }
+      };
+
+      var root = document.documentElement;
+      var btnEs = document.getElementById("btn-es");
+      var btnEn = document.getElementById("btn-en");
+      var btnLight = document.getElementById("btn-light");
+      var btnDark = document.getElementById("btn-dark");
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        try { localStorage.setItem("cv-theme", theme); } catch (e) {}
+        btnLight.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
+        btnDark.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+      }
+
+      function applyLang(lang) {
+        var pack = dict[lang] || dict.es;
+        root.setAttribute("data-lang", lang);
+        root.setAttribute("lang", lang);
+        document.title = pack.docTitle;
+        try { localStorage.setItem("cv-lang", lang); } catch (e) {}
+        btnEs.setAttribute("aria-pressed", lang === "es" ? "true" : "false");
+        btnEn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n");
+          if (pack[key] != null) el.textContent = pack[key];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n-html");
+          if (pack[key] != null) el.innerHTML = pack[key];
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n-aria");
+          if (pack[key] != null) el.setAttribute("aria-label", pack[key]);
+        });
+      }
+
+      var savedTheme = "light";
+      var savedLang = "es";
+      try {
+        savedTheme = localStorage.getItem("cv-theme") || "light";
+        savedLang = localStorage.getItem("cv-lang") || "es";
+      } catch (e) {}
+
+      applyTheme(savedTheme === "dark" ? "dark" : "light");
+      applyLang(savedLang === "en" ? "en" : "es");
+
+      btnLight.addEventListener("click", function () { applyTheme("light"); });
+      btnDark.addEventListener("click", function () { applyTheme("dark"); });
+      btnEs.addEventListener("click", function () { applyLang("es"); });
+      btnEn.addEventListener("click", function () { applyLang("en"); });
+
+      window.addEventListener("beforeprint", function () {
+        applyTheme("light");
+        applyLang("es");
+      });
+    })();
+  </script>
 </body>
 </html>

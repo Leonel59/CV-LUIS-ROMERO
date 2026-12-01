@@ -12,4 +12,13 @@ Desktop.ini
 # Temporales
 *.tmp
 *.bak
-previews-bg
+
+# Vistas previas de diseño (no van al repo)
+previews-bg/
+previews-bg2/
+previews-final/
+previews*/
+*-preview*.png
+*-preview*.jpg
+cv-fondos-*.png
+cv-estilos-*.png

@@ -166,26 +166,6 @@
       top: 0.55em;
     }
 
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-top: 18px;
-    }
-    .metric {
-      background: #efe7d8;
-      padding: 14px 14px 12px;
-      border-top: 2px solid var(--pine);
-    }
-    .metric b {
-      display: block;
-      font-family: "Fraunces", serif;
-      font-size: 28px;
-      font-weight: 520;
-      letter-spacing: -0.03em;
-      line-height: 1;
-    }
-    .metric span { display: block; margin-top: 6px; font-size: 13px; color: var(--ink-soft); }
     .note { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
     .url-line { overflow-wrap: anywhere; }
 
@@ -254,7 +234,7 @@
     }
 
     @media screen and (max-width: 860px) {
-      .mast, .profile, .job, .metrics, .grid-2, .stack, .links { grid-template-columns: 1fr; }
+      .mast, .profile, .job, .grid-2, .stack, .links { grid-template-columns: 1fr; }
       .contacts { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 16px; }
       .mast, .profile, section, footer.colophon { padding-left: 20px; padding-right: 20px; }
       .brand-row { flex-wrap: wrap; justify-content: center; }
@@ -282,7 +262,7 @@
         background: #f6f1e7;
       }
       a { color: inherit; text-decoration: none; }
-      section, .card, .metric, footer.colophon { break-inside: avoid; }
+      section, .card, footer.colophon { break-inside: avoid; }
       .mast { padding-top: 18px; }
       footer.colophon, .brand-row, .sheet, body {
         -webkit-print-color-adjust: exact;
@@ -352,14 +332,6 @@
           </ul>
         </div>
       </div>
-
-      <div class="metrics" aria-label="Indicadores institucionales del SGI">
-        <div class="metric"><b>1,637</b><span>Investigadores registrados</span></div>
-        <div class="metric"><b>1,228</b><span>Proyectos en la plataforma</span></div>
-        <div class="metric"><b>1,146</b><span>Usuarios activos</span></div>
-        <div class="metric"><b>113</b><span>Certificados con validación QR</span></div>
-      </div>
-      <p class="note">Indicadores institucionales del SGI presentados en COMPDES 2026. El sistema redujo tiempos de registro, revisión, constancias y reportes: varios procesos pasaron de semanas a unos días, y la verificación de certificados quedó inmediata. La cobertura descrita incluye facultades, campus, institutos, observatorios y grupos de investigación.</p>
 
       <div class="chips" aria-label="Módulos del SGI">
         <span class="chip">Censo de investigadores</span>
